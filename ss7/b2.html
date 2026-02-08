@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    let playerIds = ["P001", "P002", "P003"];
+    let playerNames = ["Messi", "Ronaldo", "Neymar"];
+    let playerJerseys = [10, 7, 11];
+
+    function printTeamRoster() {
+    console.log(`Danh sách đội bóng (${playerIds.length} cầu thủ):`);
+    for (let i = 0; i < playerIds.length; i++) {
+        console.log(
+        `${i + 1}. ${playerIds[i]} - ${playerNames[i]} - Số áo ${playerJerseys[i]}`
+        );
+    }
+    }
+
+    function updatePlayerNameAndJersey(playerId, newName, newJersey) {
+    let index = playerIds.indexOf(playerId);
+
+    if (index === -1) {
+        return false;
+    }
+
+    playerNames[index] = newName;
+    playerJerseys[index] = newJersey;
+    return true;
+    }
+
+    printTeamRoster();
+
+    let id = prompt("Nhập mã cầu thủ muốn cập nhật (ví dụ: P001):");
+
+    let index = playerIds.indexOf(id);
+
+    if (index !== -1) {
+    let newName = prompt("Nhập tên mới cho cầu thủ:");
+    let newJersey;
+
+    do {
+        newJersey = +prompt("Nhập số áo mới (1–99):");
+    } while (newJersey < 1 || newJersey > 99 || isNaN(newJersey));
+
+    let result = updatePlayerNameAndJersey(id, newName, newJersey);
+
+    if (result) {
+        console.log("Cập nhật thành công!");
+        printTeamRoster();
+    }
+    } else {
+    console.log("Không tìm thấy cầu thủ với mã này!");
+    }
+
+    </script>
+</body>
+</html>

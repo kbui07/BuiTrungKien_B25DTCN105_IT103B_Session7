@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    let ids = [];
+    let positions = [];
+
+    function getPosition(choice) {
+    if (choice === 1) return "Thủ môn";
+    if (choice === 2) return "Hậu vệ";
+    if (choice === 3) return "Tiền vệ";
+    if (choice === 4) return "Tiền đạo";
+    return "";
+    }
+
+    function isUnique(id) {
+    return !ids.includes(id);
+    }
+
+    function printTeam() {
+    console.log(`Đội bóng hiện tại (${ids.length} cầu thủ):`);
+    for (let i = 0; i < ids.length; i++) {
+        console.log(`${i + 1}. ${ids[i]} - ${positions[i]}`);
+    }
+    }
+
+    function findByPosition(position) {
+    let result = [];
+    for (let i = 0; i < positions.length; i++) {
+        if (positions[i] === position) {
+        result.push(i);
+        }
+    }
+    return result;
+    }
+
+    let total;
+    do {
+    total = +prompt("Có bao nhiêu cầu thủ cần nhập vào đội bóng?");
+    } while (total <= 0 || isNaN(total));
+
+    for (let i = 0; i < total; i++) {
+    let id;
+    do {
+        id = prompt(`Nhập mã cầu thủ ${i + 1}:`);
+    } while (!isUnique(id));
+
+    let choice;
+    do {
+        choice = +prompt(
+        "Vị trí (1: Thủ môn 2: Hậu vệ 3: Tiền vệ 4: Tiền đạo):"
+        );
+    } while (choice < 1 || choice > 4 || isNaN(choice));
+
+    ids.push(id);
+    positions.push(getPosition(choice));
+    }
+
+    let searchChoice;
+    do {
+    searchChoice = +prompt(
+        "Nhập vị trí cầu thủ muốn đếm số lượng (1: Thủ môn , 2: Hậu vệ ,3: Tiền vệ, 4: Tiền đạo):"
+    );
+    } while (searchChoice < 1 || searchChoice > 4 || isNaN(searchChoice));
+
+    let searchPosition = getPosition(searchChoice);
+    let indexes = findByPosition(searchPosition);
+
+    printTeam();
+    console.log(`Số cầu thủ ở vị trí ${searchPosition}: ${indexes.length}`);
+    console.log(`Các chỉ số cầu thủ ở vị trí ${searchPosition}: ${indexes.join(", ")}`);
+
+    </script>
+</body>
+</html>
